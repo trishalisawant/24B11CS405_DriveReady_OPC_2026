@@ -1,0 +1,226 @@
+# 🍰 Sweet Crumbs Home Bakery – AI Chatbot
+
+### AI Agents Workshop | Level 1 – Fundamentals | Day 1
+
+An AI-powered chatbot built using Python, Groq API, and Large Language Models (LLMs) to answer customer questions for **Sweet Crumbs Home Bakery**.
+
+This project demonstrates how to connect an LLM through an API, create system prompts, control AI responses using temperature, and track token usage.
+
+---
+
+## 📌 Project Overview
+
+Sweet Crumbs Home Bakery receives customer questions about cake prices, eggless options, ordering policies, and product availability.
+
+Answering the same questions repeatedly can take time.
+
+To solve this problem, this project introduces an AI chatbot that provides quick, friendly, and consistent responses using a Large Language Model.
+
+The chatbot follows predefined bakery information and rules to provide reliable answers.
+
+## 🎯 Project Objectives
+
+- Understand how Large Language Models work.
+- Connect Python applications to an LLM using an API.
+- Learn API authentication using a secret API key.
+- Create and use system prompts.
+- Control response generation using temperature.
+- Understand token usage and API costs.
+- Reduce hallucinations by providing accurate business information.
+- Build a basic AI-powered customer support chatbot.
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| Google Colab | Development environment |
+| Groq API | Access to the language model |
+| OpenAI Python SDK | API communication |
+| GPT-OSS-20B | Language model |
+| LLM | Natural language response generation |
+
+## ⚙️ Features
+
+1. **Customer Support:** Answers common bakery-related questions.
+2. **Cake Price Information:** Provides predefined cake and cupcake prices.
+3. **Eggless Cake Availability:** Informs customers that eggless versions are available.
+4. **Order Policy:** Explains the minimum 24-hour order notice.
+5. **English and Telugu Support:** Responds according to the customer's language.
+6. **Hallucination Control:** Uses predefined facts and rules to reduce incorrect answers.
+7. **Token Tracking:** Displays input, output, and total tokens used.
+8. **Temperature Control:** Uses a low temperature of 0.2 for more consistent responses.
+
+## 🍰 Bakery Information
+
+The chatbot uses the following predefined information:
+
+| Product | Price |
+|---|---:|
+| Plum Cake | ₹500 |
+| Chocolate Cake | ₹650 |
+| Cupcake | ₹80 |
+
+**Bakery Rules:**
+- All products are baked to order.
+- Orders require at least 24 hours' notice.
+- All cakes have eggless versions.
+- The chatbot must never promise a delivery time.
+- If information is unavailable, it responds: "I'll check with the owner."
+
+## 🧠 AI Concepts Implemented
+
+| Concept | Implementation |
+|---|---|
+| Large Language Model | GPT-OSS-20B |
+| API Integration | Groq API |
+| API Authentication | Google Colab Secrets |
+| System Prompt | Bakery instructions and rules |
+| User Prompt | Customer questions |
+| Temperature | 0.2 |
+| Tokenization | Input and output token tracking |
+| Hallucination | Grounding responses in bakery facts |
+| Context | System message supplied with each request |
+| Stateless API Calls | Each question is sent independently |
+
+## 🔄 Project Workflow
+
+1. Install the required Python library.
+2. Import the necessary modules.
+3. Retrieve the Groq API key from Google Colab Secrets.
+4. Initialize the Groq API client.
+5. Select the language model.
+6. Define the bakery system prompt.
+7. Create the chatbot function.
+8. Send customer questions to the model.
+9. Generate and display chatbot responses.
+10. Display token usage.
+
+## 💻 Installation and Execution
+
+### Step 1: Open Google Colab
+
+Open [Google Colab](https://colab.research.google.com/) and create a new notebook.
+
+### Step 2: Install the required library
+
+```python
+!pip install -q openai
+```
+
+### Step 3: Configure the API key
+
+1. Get an API key from [Groq Console](https://console.groq.com/keys).
+2. Open Secrets in Google Colab.
+3. Add a secret named `GROQ_API_KEY`.
+4. Paste your API key.
+5. Enable Notebook access.
+
+**Important:** Never expose your API key in public code or GitHub repositories.
+
+### Step 4: Run the Python code
+
+Run the complete Python program in Google Colab.
+
+### Step 5: Test the chatbot
+
+Try asking questions such as:
+
+- What is the price of a chocolate cake?
+- Do you have eggless cakes?
+- How much does a cupcake cost?
+- Can I order a cake for tomorrow?
+- Do you provide same-day delivery to Kakinada?
+- What is the price of a vanilla cake?
+
+## 📊 Example Interaction
+
+**Customer:**
+Can I get an eggless cake today evening?
+
+**AI Chatbot:**
+All our cakes have eggless versions. However, orders require at least 24 hours' notice, so today evening may not be possible.
+
+**Customer:**
+What is the price of a chocolate cake?
+
+**AI Chatbot:**
+Our chocolate cake costs ₹650.
+
+**Customer:**
+Do you provide same-day delivery?
+
+**AI Chatbot:**
+I'll check with the owner.
+
+*Responses are generated by the model and may vary.*
+
+## 📈 Token Usage
+
+The project tracks three types of token usage:
+
+- **Input Tokens:** Tokens sent to the model.
+- **Output Tokens:** Tokens generated by the model.
+- **Total Tokens:** Combined input and output tokens.
+
+Token usage is displayed using:
+
+```python
+print(response.usage.prompt_tokens)
+print(response.usage.completion_tokens)
+print(response.usage.total_tokens)
+```
+
+## 📁 Project Structure
+
+```text
+Sweet-Crumbs-Home-Bakery/
+│
+├── task.py
+│
+└── README.md
+```
+
+`task.py` – Contains the complete Python implementation of the bakery chatbot.
+
+`README.md` – Contains project details, features, setup instructions, and documentation.
+
+## 🚀 Future Improvements
+
+- Add conversation memory.
+- Integrate a product knowledge base.
+- Add Retrieval-Augmented Generation (RAG).
+- Develop a web-based chatbot interface.
+- Integrate WhatsApp or Telegram.
+- Add customer order management.
+- Add automated order confirmation.
+- Connect a bakery database.
+
+## 🎓 Learning Outcomes
+
+Through this project, I learned:
+
+- How LLMs generate responses using next-token prediction.
+- How to connect an LLM using an API.
+- How API keys and authentication work.
+- How to create effective system prompts.
+- How temperature affects AI responses.
+- Why LLMs sometimes hallucinate.
+- How to track token usage.
+- How to build a basic AI-powered business application.
+
+## 👩‍💻 Author
+
+**Trishali Sawant**
+
+AI Agents Workshop – Level 1 Fundamentals
+
+**Project:** Sweet Crumbs Home Bakery AI Chatbot
+
+**Day:** 1
+
+---
+
+⭐ If you find this project interesting, feel free to explore and learn from it.
+
+**Built with Python, Groq API and Generative AI.**
